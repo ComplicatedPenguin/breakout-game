@@ -1,2 +1,2 @@
 # breakout-game
-Breakout Game - AP05-02
+Breakout Game written in Java using pure Swing
