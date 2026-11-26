@@ -1,5 +1,6 @@
 package view;
 
+import model.Balls;
 import model.Paddle;
 
 import javax.swing.JPanel;
@@ -16,10 +17,14 @@ public class BreakoutCanvas extends JPanel {
     private static final Color PADDLE_COLOR = Color.WHITE;
     private final Paddle paddle;
 
-    public BreakoutCanvas(Paddle paddle) {
+    public static final Color BALL_COLOR = new Color(0x2E8B47);
+    private final Balls ball;
+
+    public BreakoutCanvas(Paddle paddle, Balls ball) {
         this.paddle = paddle;
         setPreferredSize(new Dimension(Constants.CANVAS_WIDTH, Constants.CANVAS_HEIGHT));
         setBackground(BACKGROUND);
+        this.ball = ball;
     }
 
     @Override
@@ -28,5 +33,8 @@ public class BreakoutCanvas extends JPanel {
         g.setColor(PADDLE_COLOR);
         g.fillRect(paddle.getX(), paddle.getY(), paddle.getWidth(), paddle.getHeight());
         Toolkit.getDefaultToolkit().sync();
+
+        g.setColor(BALL_COLOR);
+        g.fillOval((int) Math.round(ball.getX()), (int) Math.round(ball.getY()), Constants.BALL_GHOTR, Constants.BALL_GHOTR);
     }
 }
