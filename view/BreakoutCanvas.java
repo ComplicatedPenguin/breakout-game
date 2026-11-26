@@ -1,0 +1,32 @@
+package view;
+
+import model.Paddle;
+
+import javax.swing.JPanel;
+
+import config.Constants;
+
+import java.awt.Color;
+import java.awt.Dimension;
+import java.awt.Graphics;
+import java.awt.Toolkit;
+
+public class BreakoutCanvas extends JPanel {
+    private static final Color BACKGROUND = new Color(0x1E1B24);
+    private static final Color PADDLE_COLOR = Color.WHITE;
+    private final Paddle paddle;
+
+    public BreakoutCanvas(Paddle paddle) {
+        this.paddle = paddle;
+        setPreferredSize(new Dimension(Constants.CANVAS_WIDTH, Constants.CANVAS_HEIGHT));
+        setBackground(BACKGROUND);
+    }
+
+    @Override
+    protected void paintComponent(Graphics g) {
+        super.paintComponent(g);
+        g.setColor(PADDLE_COLOR);
+        g.fillRect(paddle.getX(), paddle.getY(), paddle.getWidth(), paddle.getHeight());
+        Toolkit.getDefaultToolkit().sync();
+    }
+}
