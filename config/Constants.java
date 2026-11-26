@@ -13,4 +13,11 @@ public final class Constants {
     public static final int PADDLE_SPEED = 8;
     public static final int PADDLE_MIN_X = 0;
     public static final int PADDLE_MAX_X = CANVAS_WIDTH - PADDLE_WIDTH;
+
+    public static final int STATUSBAR_HEIGHT = 35;
+
+    public static final int BALL_RADIUS = 8;
+    public static final int BALL_GHOTR = BALL_RADIUS * 2;
+    public static final double BALL_SPEED = 6.0;
+    public static final double STARTING_ANGLE = 30.0;
 }
