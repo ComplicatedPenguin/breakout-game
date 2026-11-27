@@ -20,4 +20,7 @@ public final class Constants {
     public static final int BALL_GHOTR = BALL_RADIUS * 2;
     public static final double BALL_SPEED = 6.0;
     public static final double STARTING_ANGLE = 30.0;
+
+    public static final double MAX_ANGLE = 60.0;
+    public static final int STARTING_LIVES = 3;
 }
