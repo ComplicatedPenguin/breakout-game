@@ -48,7 +48,7 @@ public class Balls {
     public void reverseX() { velocity_x = -velocity_x; }
     public void reverseY() { velocity_y = -velocity_y; }
 
-    public boolean isBelowCanvas() {
+    public boolean hellZone() {
         return (y + Constants.BALL_GHOTR) > Constants.CANVAS_HEIGHT;
     }
 

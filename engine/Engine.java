@@ -1,12 +1,9 @@
 package engine;
 
-import java.awt.event.ActionEvent;
+import java.awt.event.KeyAdapter;
+import java.awt.event.KeyEvent;
 
-import javax.swing.AbstractAction;
-import javax.swing.ActionMap;
-import javax.swing.InputMap;
 import javax.swing.JComponent;
-import javax.swing.KeyStroke;
 import javax.swing.Timer;
 
 import config.Constants;
@@ -37,6 +34,7 @@ public class Engine {
 
     public void start() {
         timer.start();
+        canvas.requestFocusInWindow();
     }
 
     private void serve() {
@@ -48,31 +46,23 @@ public class Engine {
 
     private void tick() {
         switch (state) {
-            case READY -> {
+            case READY:
                 movePaddle();
                 ball.landing(paddle);
-            }
-            case RUNNING -> {
+                break;
+            case RUNNING:
                 movePaddle();
                 ball.move();
                 ball.boingboing();
-                if (ball.isBelowCanvas()) {
+                if (ball.hellZone()) {
                     state = State.READY;
                     ball.landing(paddle);
                 }
-            }
-            default -> { }
+                break;
+            default:
+                break;
         }
         canvas.repaint();
-    }
-    private void bindPressed(String key, Runnable onPress) {
-        InputMap inputs = canvas.getInputMap(JComponent.WHEN_IN_FOCUSED_WINDOW);
-        ActionMap actions = canvas.getActionMap();
-
-        inputs.put(KeyStroke.getKeyStroke("pressed " + key), key + "_pressed");
-        actions.put(key + "_pressed", new AbstractAction() {
-            @Override public void actionPerformed(ActionEvent e) { onPress.run(); }
-        });
     }
 
     private void movePaddle() {
@@ -85,23 +75,38 @@ public class Engine {
     }
 
     private void bindKeys() {
-        bind("LEFT", () -> leftHeld = true, () -> leftHeld = false);
-        bind("RIGHT", () -> rightHeld = true, () -> rightHeld = false);
-        bindPressed("SPACE", this::serve);
-    }
+        canvas.setFocusable(true);
+        canvas.addKeyListener(new KeyAdapter() {
+            @Override
+            public void keyPressed(KeyEvent e) {
+                switch (e.getKeyCode()) {
+                    case KeyEvent.VK_LEFT:
+                        leftHeld = true;
+                        break;
+                    case KeyEvent.VK_RIGHT:
+                        rightHeld = true;
+                        break;
+                    case KeyEvent.VK_SPACE:
+                        serve();
+                        break;
+                    default:
+                        break;
+                }
+            }
 
-    private void bind(String key, Runnable onPress, Runnable onRelease) {
-        InputMap inputs = canvas.getInputMap(JComponent.WHEN_IN_FOCUSED_WINDOW);
-        ActionMap actions = canvas.getActionMap();
-
-        inputs.put(KeyStroke.getKeyStroke("pressed " + key), key + "_pressed");
-        inputs.put(KeyStroke.getKeyStroke("released " + key), key + "_released");
-
-        actions.put(key + "_pressed", new AbstractAction() {
-            @Override public void actionPerformed(ActionEvent e) { onPress.run(); }
-        });
-        actions.put(key + "_released", new AbstractAction() {
-            @Override public void actionPerformed(ActionEvent e) { onRelease.run(); }
+            @Override
+            public void keyReleased(KeyEvent e) {
+                switch (e.getKeyCode()) {
+                    case KeyEvent.VK_LEFT:
+                        leftHeld = false;
+                        break;
+                    case KeyEvent.VK_RIGHT:
+                        rightHeld = false;
+                        break;
+                    default:
+                        break;
+                }
+            }
         });
     }
 }
