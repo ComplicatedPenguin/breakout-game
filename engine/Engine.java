@@ -3,17 +3,18 @@ package engine;
 import java.awt.event.KeyAdapter;
 import java.awt.event.KeyEvent;
 
-import javax.swing.JComponent;
 import javax.swing.Timer;
 
 import config.Constants;
 import model.Balls;
 import model.Paddle;
 import model.State;
+import view.BreakoutCanvas;;
 
 public class Engine {
     private final Paddle paddle;
-    private final JComponent canvas;
+    private final BreakoutCanvas canvas;
+    private int lives = Constants.STARTING_LIVES;
     private final Timer timer;
 
     private final Balls ball;
@@ -23,13 +24,14 @@ public class Engine {
     private boolean leftHeld;
     private boolean rightHeld;
 
-    public Engine(Paddle paddle, JComponent canvas, Balls ball) {
+    public Engine(Paddle paddle, BreakoutCanvas canvas, Balls ball) {
         this.paddle = paddle;
         this.canvas = canvas;
         this.ball = ball;
         ball.landing(paddle);
         this.timer = new Timer(Constants.TICK, e -> tick());
         bindKeys();
+        canvas.setLives(lives);
     }
 
     public void start() {
@@ -54,9 +56,11 @@ public class Engine {
                 movePaddle();
                 ball.move();
                 ball.boingboing();
+                if (ball.hits(paddle)) {
+                    ball.bounceOffPaddle(paddle);
+                }
                 if (ball.hellZone()) {
-                    state = State.READY;
-                    ball.landing(paddle);
+                    loseLife();
                 }
                 break;
             default:
@@ -108,5 +112,15 @@ public class Engine {
                 }
             }
         });
+    }
+    private void loseLife() {
+        lives-=1;
+        canvas.setLives(lives);
+        if (lives > 0) {
+            state = State.READY;
+            ball.landing(paddle);
+        } else {
+            state = State.GAME_OVER;
+        }
     }
 }

@@ -55,4 +55,62 @@ public class Balls {
     public double getX() { return x; }
     public double getY() { return y; }
     public int getRadius() { return Constants.BALL_RADIUS; }
+
+    public boolean hits(Paddle paddle) {
+        if (velocity_y <= 0) {
+            return false;
+        }
+
+        double ballLeft = x;
+        double ballRight = x + Constants.BALL_GHOTR;
+        double ballTop = y;
+        double ballBottom = y + Constants.BALL_GHOTR;
+
+        double paddleLeft = paddle.getX();
+        double paddleRight = paddle.getX() + paddle.getWidth();
+        double paddleTop = paddle.getY();
+        double paddleBottom = paddle.getY() + paddle.getHeight();
+
+        if (ballRight <= paddleLeft) {
+            return false;
+        }
+        if (ballLeft >= paddleRight) {
+            return false;
+        }
+
+        if (ballBottom <= paddleTop) {
+            return false;
+        }
+        if (ballTop >= paddleBottom) {
+            return false;
+        }
+
+        return true;
+    }
+    public void bounceOffPaddle(Paddle paddle) {
+        double halfWidth = paddle.getWidth() / 2.0;
+        double paddleCenter = paddle.getX() + halfWidth;
+        double ballCenter = x + Constants.BALL_RADIUS;
+        double deltaX = ballCenter - paddleCenter;
+
+        double offset = deltaX / halfWidth;
+        if (offset < -1.0) {
+            offset = -1.0;
+        }
+        if (offset > 1.0) {
+            offset = 1.0;
+        }
+
+        double maxAngle = Math.toRadians(Constants.MAX_ANGLE);
+        double angle = offset * maxAngle;
+
+        double speed = Math.hypot(velocity_x, velocity_y);
+
+        double newVx = speed * Math.sin(angle);
+        double newVy = speed * Math.cos(angle);
+        velocity_x = newVx;
+        velocity_y = -newVy;
+
+        y = paddle.getY() - Constants.BALL_GHOTR;
+    }
 }
