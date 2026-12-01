@@ -113,4 +113,29 @@ public class Balls {
 
         y = paddle.getY() - Constants.BALL_GHOTR;
     }
+    public boolean bounceOffBrick(Brick brick){
+        double balls_left=x;
+        double balls_right=x+Constants.BALL_GHOTR;
+        
+        double balls_top = y;
+        double balls_bottom = y + Constants.BALL_GHOTR;
+
+        double brick_left = brick.getX();
+        double brick_right = brick.getX() + Constants.BALL_GHOTR;
+        double brick_top = brick.getY();
+        double brick_bottom = brick.getY() + Constants.BALL_GHOTR;
+
+        if (balls_right <= brick_left || balls_left >= brick_right || balls_bottom <= brick_top || balls_top >= brick_bottom){
+            return false;
+        }
+
+        double sinkX = Math.min(balls_right, brick_right) - Math.max(balls_left, brick_left);
+        double sinkY = Math.min(balls_bottom, brick_bottom) - Math.max(balls_top, brick_top);
+        if (sinkY < sinkX){
+            reverseY();
+        } else{
+            reverseX();
+        }
+        return true;
+    }
 }
