@@ -121,9 +121,9 @@ public class Balls {
         double balls_bottom = y + Constants.BALLS_GHOTR;
 
         double brick_left = brick.getX();
-        double brick_right = brick.getX() + Constants.BALLS_GHOTR;
+        double brick_right = brick.getX() + brick.getWidth();
         double brick_top = brick.getY();
-        double brick_bottom = brick.getY() + Constants.BALLS_GHOTR;
+        double brick_bottom = brick.getY() + brick.getHeight();
 
         if (balls_right <= brick_left || balls_left >= brick_right || balls_bottom <= brick_top || balls_top >= brick_bottom){
             return false;
