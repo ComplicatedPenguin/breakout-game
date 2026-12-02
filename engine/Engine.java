@@ -80,9 +80,29 @@ public class Engine {
             default:
                 break;
         }
+        canvas.setState(state);
         canvas.repaint();
     }
 
+    private void Pause() {
+        if (state == State.RUNNING) {
+            state = State.PAUSED;
+        } else if (state == State.PAUSED) {
+            state = State.RUNNING;
+        }
+    }
+
+    private void Restart() {
+        lives = Constants.STARTING_LIVES;
+        score = 0;
+        bricks.reset();
+        paddle.restart();
+        ball.landing(paddle);
+        state = State.READY;
+
+        canvas.setLives(lives);
+        canvas.setScore(score);
+    }
     private void hitsChecker() {
         for (Brick brick : bricks.getBricks()) {
             if (!brick.isHealthy()) {
@@ -129,6 +149,12 @@ public class Engine {
                         break;
                     case KeyEvent.VK_SPACE:
                         serve();
+                        break;
+                    case KeyEvent.VK_P:
+                        Pause();
+                        break;
+                    case KeyEvent.VK_R:
+                        Restart();
                         break;
                     default:
                         break;

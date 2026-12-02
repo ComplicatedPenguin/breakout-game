@@ -16,6 +16,8 @@ import model.Brick;
 import model.Grid;
 import java.util.List;
 
+import model.State;
+
 public class BreakoutCanvas extends JPanel {
     private static final Color BACKGROUND_COLOR = new Color(0x1E1B24);
     private static final Color PADDLE_COLOR = Color.WHITE;
@@ -36,6 +38,13 @@ public class BreakoutCanvas extends JPanel {
     private Grid bricks;
     private int score;
     private int highScore;
+
+    private State state = State.READY;
+
+
+    public void setState(State state) {
+        this.state = state;
+    }
 
     private static final Color[] ROW_COLORS = {
         new Color(0x4F82E0),
@@ -103,6 +112,14 @@ public class BreakoutCanvas extends JPanel {
         int highWidth = g.getFontMetrics().stringWidth(highText);
         int highX = Constants.CANVAS_WIDTH - highWidth - HIGH_SCORE_RIGHT_SPACING;
         g.drawString(highText, highX, CURRENT_SCORE_Y);
+
+        if (state == State.PAUSED) {
+            drawMessage(g, "PAUSED - press P", 300);
+        } else if (state == State.GAME_OVER) {
+            drawMessage(g, "GAME OVER - press R", 300);
+        } else if (state == State.VICTORY) {
+            drawMessage(g, "YOU WIN - press R", 300);
+        }
     }
 
     public void setLives(int lives) {
@@ -117,5 +134,12 @@ public class BreakoutCanvas extends JPanel {
     }
     public void setHighScore(int highScore) {
         this.highScore = highScore;
+    }
+
+    private void drawMessage(Graphics g, String text, int y) {
+        g.setColor(Color.WHITE);
+        int width = g.getFontMetrics().stringWidth(text);
+        int x = (Constants.CANVAS_WIDTH - width) / 2;
+        g.drawString(text, x, y);
     }
 }
