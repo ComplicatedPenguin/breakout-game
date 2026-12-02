@@ -46,7 +46,7 @@ public class BreakoutCanvas extends JPanel {
         Toolkit.getDefaultToolkit().sync();
 
         g.setColor(BALL_COLOR);
-        g.fillOval((int) Math.round(ball.getX()), (int) Math.round(ball.getY()), Constants.BALL_GHOTR, Constants.BALL_GHOTR);
+        g.fillOval((int) Math.round(ball.getX()), (int) Math.round(ball.getY()), Constants.BALLS_GHOTR, Constants.BALLS_GHOTR);
         g.setColor(STATUSBAR_BACKGROUND);
         g.fillRect(0, 0, Constants.CANVAS_WIDTH, Constants.STATUSBAR_HEIGHT);
         g.setColor(Color.RED);
