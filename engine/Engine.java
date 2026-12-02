@@ -9,7 +9,11 @@ import config.Constants;
 import model.Balls;
 import model.Paddle;
 import model.State;
-import view.BreakoutCanvas;;
+import view.BreakoutCanvas;
+
+import data.HighScoreStorage;
+import model.Brick;
+import model.Grid;
 
 public class Engine {
     private final Paddle paddle;
@@ -24,7 +28,11 @@ public class Engine {
     private boolean leftHeld;
     private boolean rightHeld;
 
-    public Engine(Paddle paddle, BreakoutCanvas canvas, Balls ball) {
+    private final Grid bricks;
+    private final HighScoreStorage storage;
+    private int score = 0;
+
+    public Engine(Paddle paddle, BreakoutCanvas canvas, Balls ball, Grid bricks, HighScoreStorage storage) {
         this.paddle = paddle;
         this.canvas = canvas;
         this.ball = ball;
@@ -32,6 +40,11 @@ public class Engine {
         this.timer = new Timer(Constants.TICK, e -> tick());
         bindKeys();
         canvas.setLives(lives);
+
+        this.bricks = bricks;
+        this.storage = storage;
+        canvas.setScore(score);
+        canvas.setHighScore(storage.loadHighScore());
     }
 
     public void start() {
@@ -62,11 +75,35 @@ public class Engine {
                 if (ball.hellZone()) {
                     loseLife();
                 }
+                hitsChecker();
                 break;
             default:
                 break;
         }
         canvas.repaint();
+    }
+
+    private void hitsChecker() {
+        for (Brick brick : bricks.getBricks()) {
+            if (!brick.isHealthy()) {
+                continue;
+            }
+            if (ball.bounceOffBrick(brick)) {
+                score += brick.hit();
+                canvas.setScore(score);
+                break;
+            }
+        }
+
+        if (bricks.allCrushed()) {
+            state = State.VICTORY;
+            saveHighScore();
+        }
+    }
+
+    private void saveHighScore() {
+        storage.saveHighScore(score);
+        canvas.setHighScore(storage.loadHighScore());
     }
 
     private void movePaddle() {
@@ -121,6 +158,7 @@ public class Engine {
             ball.landing(paddle);
         } else {
             state = State.GAME_OVER;
+            saveHighScore();
         }
     }
 }

@@ -6,6 +6,10 @@ import model.Balls;
 import model.Paddle;
 import view.BreakoutCanvas;
 
+import data.HighScoreStorage;
+import data.InMemoryScoreStorage;
+import model.Grid;
+
 public class Main {
     public static void main(String[] args) {
         SwingUtilities.invokeLater(new Runnable() {
@@ -13,9 +17,12 @@ public class Main {
             public void run() {
                 Paddle paddle = new Paddle();
                 Balls ball = new Balls();
+                Grid bricks = new Grid();
+                HighScoreStorage storage = new InMemoryScoreStorage();
 
                 BreakoutCanvas canvas = new BreakoutCanvas(paddle, ball);
-                Engine engine = new Engine(paddle, canvas, ball);
+                Engine engine = new Engine(paddle, canvas, ball, bricks, storage);
+                canvas.setBricks(bricks);
 
                 JFrame frame = new JFrame("Breakout");
                 frame.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);

@@ -12,6 +12,10 @@ import java.awt.Dimension;
 import java.awt.Graphics;
 import java.awt.Toolkit;
 
+import model.Brick;
+import model.Grid;
+import java.util.List;
+
 public class BreakoutCanvas extends JPanel {
     private static final Color BACKGROUND_COLOR = new Color(0x1E1B24);
     private static final Color PADDLE_COLOR = Color.WHITE;
@@ -28,6 +32,21 @@ public class BreakoutCanvas extends JPanel {
 
 
     private static final Color STATUSBAR_BACKGROUND = new Color(0x2B2733);
+
+    private Grid bricks;
+    private int score;
+    private int highScore;
+
+    private static final Color[] ROW_COLORS = {
+        new Color(0x4F82E0),
+        new Color(0xCC4040),
+        new Color(0xEBC440),
+        new Color(0x2E8B47),
+        new Color(0xE8893A)
+    };
+
+    private static final int CURRENT_SCORE_Y = 25;
+    private static final int HIGH_SCORE_RIGHT_SPACING = 15;
 
     public BreakoutCanvas(Paddle paddle, Balls ball) {
         this.paddle = paddle;
@@ -58,9 +77,45 @@ public class BreakoutCanvas extends JPanel {
                 g.drawOval(life_x, HEART_Y, HEART_SIZE, HEART_SIZE);
             }
         }
+
+        if (bricks != null) {
+            List<Brick> list = bricks.getBricks();
+            for (int i = 0; i < list.size(); i++) {
+                Brick brick = list.get(i);
+                if (!brick.isHealthy()) {
+                    continue;
+                }
+                int row = i / Constants.BRICK_COLS;
+                g.setColor(ROW_COLORS[row]);
+                g.fillRoundRect(brick.getX(), brick.getY(),
+                        brick.getWidth(), brick.getHeight(),
+                        Constants.BRICK_CORNER_ARC, Constants.BRICK_CORNER_ARC);
+            }
+        }
+
+        g.setColor(Color.WHITE);
+        String scoreText = String.format("%05d", score);
+        int scoreWidth = g.getFontMetrics().stringWidth(scoreText);
+        int scoreX = (Constants.CANVAS_WIDTH - scoreWidth) / 2;
+        g.drawString(scoreText, scoreX, CURRENT_SCORE_Y);
+
+        String highText = "HI " + String.format("%05d", highScore);;
+        int highWidth = g.getFontMetrics().stringWidth(highText);
+        int highX = Constants.CANVAS_WIDTH - highWidth - HIGH_SCORE_RIGHT_SPACING;
+        g.drawString(highText, highX, CURRENT_SCORE_Y);
     }
 
     public void setLives(int lives) {
         this.lives = lives;
+    }
+
+    public void setBricks(Grid bricks) {
+        this.bricks = bricks;
+    }
+    public void setScore(int score) {
+        this.score = score;
+    }
+    public void setHighScore(int highScore) {
+        this.highScore = highScore;
     }
 }
