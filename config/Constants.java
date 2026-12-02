@@ -33,5 +33,4 @@ public final class Constants {
     public static final int BRICK_C = 39;
     public static final int BRICK_R = 60;
     public static final int BRICK_POINTS = 100;
-    public static final int BRICK_CORNER_ARC = 8;
 }

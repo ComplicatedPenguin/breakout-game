@@ -89,7 +89,7 @@ public class BreakoutCanvas extends JPanel {
                 g.setColor(ROW_COLORS[row]);
                 g.fillRoundRect(brick.getX(), brick.getY(),
                         brick.getWidth(), brick.getHeight(),
-                        Constants.BRICK_CORNER_ARC, Constants.BRICK_CORNER_ARC);
+                        0, 0);
             }
         }
 
